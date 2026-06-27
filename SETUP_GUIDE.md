@@ -1,71 +1,73 @@
 # Inbox Sentinel Setup Guide
 
-Ye guide bilkul beginner ke liye hai. Aapko step-by-step bataya gaya hai kaise locally project chalana hai.
+This guide is written for beginners. It walks you through running the project locally, step by step.
 
-## 1. Aapko kya chahiye
+## 1. What you need
 
 - Python 3.11+ installed
 - Docker installed
-- Google account (Gmail)
-- OpenAI API key
-- ntfy app or account (https://ntfy.sh)
+- A Google account (Gmail)
+- An OpenAI API key
+- An ntfy app or account (https://ntfy.sh)
 
-## 2. Project clone aur dependency install
+## 2. Install dependencies
 
-```bash
+```powershell
 cd c:\email_system\inbox_sentinel
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-**Kyun:** Ye commands python ka package manager update karte hain aur required libraries install karte hain.
+**Why:** This creates an isolated virtual environment, upgrades pip, and installs the required libraries.
 
-## 3. .env file create karo
+## 3. Create the .env file
 
-```bash
+```powershell
 copy .env.example .env
 ```
 
-Fir `.env` file open karo aur values bhar do:
+Then open `.env` and fill in the values:
 
-- `DATABASE_URL` → agar aap docker use kar rahe hain to default theek hai
+- `DATABASE_URL` → if you are using Docker, the default is fine
 - `QDRANT_URL` → default `http://localhost:6333`
-- `OPENAI_API_KEY` → apna OpenAI API key daalo
-- `GMAIL_CLIENT_ID` aur `GMAIL_CLIENT_SECRET` → Google Cloud se milenge
+- `OPENAI_API_KEY` → your OpenAI API key
+- `GMAIL_CLIENT_ID` and `GMAIL_CLIENT_SECRET` → from Google Cloud Console
 - `GMAIL_REDIRECT_URI` → `http://localhost:8000/auth/callback`
-- `NTFY_TOPIC` → koi unique name, jaise `inbox-sentinel-123`
+- `NTFY_TOPIC` → any unique name, e.g. `inbox-sentinel-123`
 - `NTFY_SERVER_URL` → `https://ntfy.sh`
 
-**Note:** `.env` mein secrets rakhna safe hai kyunki `.gitignore` unhe ignore karta hai.
+**Note:** Keeping secrets in `.env` is safe because `.gitignore` excludes it from version control.
 
-## 4. Docker services chalao
+## 4. Start the Docker services
 
 ```bash
 docker-compose up -d
 ```
 
-**Kyun:** Ye command Postgres aur Qdrant server ko background mein start karega.
+**Why:** This starts the PostgreSQL and Qdrant servers in the background.
 
-## 5. Google credentials setup
+## 5. Set up Google credentials
 
-1. `credentials.json` ko `credentials/` folder mein daalo.
-2. Agar ye file abhi tak nahi mili, to `GMAIL_SETUP_GUIDE.md` follow karo.
+1. Place `credentials.json` in the `credentials/` folder.
+2. If you do not have this file yet, follow `GMAIL_SETUP_GUIDE.md`.
 
-## 6. Database tables create karo
+## 6. Create the database tables
 
 ```bash
 python -c "from src.database import init_db; init_db()"
 ```
 
-**Kyun:** Ye command PostgreSQL mein required tables create karega.
+**Why:** This creates the required tables in PostgreSQL.
 
-## 7. Application chalana
+## 7. Run the application
 
 ```bash
 uvicorn src.main:app --reload --host 0.0.0.0 --port 8000
 ```
 
-Fir browser mein kholo:
+Then open in your browser:
 
 - `http://localhost:8000/health`
 - `http://localhost:8000/pending-action-items`
@@ -73,26 +75,32 @@ Fir browser mein kholo:
 
 ## 8. First run
 
-Pehli baar Gmail access karne par browser popup aayega jahan aapko `Allow` click karna hai. Token `credentials/token.pickle` mein save ho jayega.
+The first time the app accesses Gmail, a browser window opens asking you to click `Allow`. The token is then saved to `credentials/token.pickle`.
 
-## 9. Notification test karo
+## 9. Test notifications
 
-Aap `NTFY_TOPIC` use karke phone par notification dekh sakte ho.
+You can use your `NTFY_TOPIC` to receive a notification on your phone.
 
 ```bash
 curl -d "Test notification" https://ntfy.sh/<your_topic>
 ```
 
-## 10. Agar kuch fail hota hai
+## 10. Run the tests (optional)
 
-- `Docker` start nahi ho raha → `docker ps` check karo
-- `OpenAI key` missing → `.env` check karo
-- `credentials.json not found` → file sahi folder mein rakho
-- `Gmail auth` blocked → browser mein allow karo
+```bash
+pytest
+```
 
-## 11. Important notes
+## 11. If something fails
 
-- System fully local hai
-- Gmail scope read-only hai
-- Qdrant retrieval fail ho to bhi system crash nahi karega
-- Notifier function pluggable hai, future mein Telegram bhi use ho sakta hai
+- Docker won't start → check `docker ps`
+- OpenAI key missing → check `.env`
+- `credentials.json not found` → put the file in the correct folder
+- Gmail auth blocked → click `Allow` in the browser
+
+## 12. Important notes
+
+- The system runs fully locally.
+- The Gmail scope is read-only.
+- If Qdrant retrieval fails, the system degrades gracefully instead of crashing.
+- The notifier function is pluggable, so Telegram or another channel can be used in the future.

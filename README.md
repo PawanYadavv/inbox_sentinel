@@ -10,29 +10,36 @@ Inbox Sentinel is a small prototype that turns unread Gmail messages into struct
 - Send mobile push via `ntfy` when an actionable deadline is detected
 
 ## Quickstart (local demo)
-1. Copy environment example and fill secrets (do NOT commit `.env`):
+
+1. Copy the environment example and fill in your secrets (do NOT commit `.env`):
 ```bash
 cp .env.example .env
 # edit .env and add your OpenAI key, Gmail OAuth client, and ntfy topic
 ```
-2. Install dependencies and start the server:
+
+2. Start the backing services (PostgreSQL + Qdrant):
 ```bash
-pip install -r requirements.txt
-.
-\.venv_app\Scripts\python.exe -m uvicorn src.main:app --host 127.0.0.1 --port 8001 --log-level info
-```
-3. Demo commands (in another terminal):
-```powershell
-.
-\.venv_app\Scripts\python.exe -c "from src.scheduler import process_unread_emails; process_unread_emails()"
-.
-\.venv_app\Scripts\python.exe -c "from src.scheduler import send_due_notifications; send_due_notifications()"
+docker-compose up -d
 ```
 
-4. Useful URLs (open in browser):
- - Health: `http://127.0.0.1:8001/health`
- - Applications: `http://127.0.0.1:8001/applications`
- - Pending items: `http://127.0.0.1:8001/pending-action-items`
+3. Create a virtual environment, install dependencies, and start the server:
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+uvicorn src.main:app --host 127.0.0.1 --port 8000 --log-level info
+```
+
+4. Demo commands (in another terminal, with the venv activated):
+```powershell
+python -c "from src.scheduler import process_unread_emails; process_unread_emails()"
+python -c "from src.scheduler import send_due_notifications; send_due_notifications()"
+```
+
+5. Useful URLs (open in browser):
+ - Health: `http://127.0.0.1:8000/health`
+ - Applications: `http://127.0.0.1:8000/applications`
+ - Pending items: `http://127.0.0.1:8000/pending-action-items`
  - Ntfy topic (mobile/web): `https://ntfy.sh/<your_topic>`
 
 ## Files to review during demo

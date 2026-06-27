@@ -48,11 +48,11 @@ class QdrantService:
 
     def search_embeddings(self, query_embedding: List[float], top_k: int = 5, filter: Optional[qdrant_models.Filter] = None) -> List[Dict]:
         """Search embeddings in Qdrant and return top matches."""
-        results = self.client.search(
+        results = self.client.query_points(
             collection_name=self.collection_name,
-            query_vector=query_embedding,
+            query=query_embedding,
             query_filter=filter,
-            top=top_k,
+            limit=top_k,
             with_payload=True,
         )
         return [
@@ -61,7 +61,7 @@ class QdrantService:
                 'score': hit.score,
                 'payload': hit.payload,
             }
-            for hit in results
+            for hit in results.points
         ]
 
     def get_similar_context(self, query_embedding: List[float], company: str, top_k: int = 3) -> List[Dict]:

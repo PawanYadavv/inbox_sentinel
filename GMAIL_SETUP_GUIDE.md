@@ -1,71 +1,71 @@
 # Gmail Setup Guide - Google Cloud Console (Beginner-Friendly)
 
 ## 🎯 Goal
-Gmail API ko use karte ho emails read karne ke liye, lekin pehle Google Cloud Console mein project banani padegi aur OAuth credentials download karni padegi.
+You will use the Gmail API to read emails. But first you need to create a project in Google Cloud Console and download OAuth credentials.
 
-**Ye guide aapko BILKUL step-by-step dikhayega kya click karna!**
+**This guide shows you exactly what to click, step by step.**
 
 ---
 
-## 📋 Prerequisites (Pehle ye check karo)
+## 📋 Prerequisites (check these first)
 
-- ✅ Google account hai (Gmail account jis se Inbox Sentinel use karega)
-- ✅ Browser (Chrome/Firefox/Safari - koi bhi chalega)
-- ✅ Internet connection
-- ✅ 10 minutes ka time
+- ✅ A Google account (the Gmail account Inbox Sentinel will use)
+- ✅ A browser (Chrome/Firefox/Safari - any will work)
+- ✅ An internet connection
+- ✅ About 10 minutes
 
 ---
 
 ## 🚀 STEP-BY-STEP SETUP
 
-### **STEP 1: Google Cloud Console pe jaao**
+### **STEP 1: Go to Google Cloud Console**
 
-1. Browser mein jaao: **https://console.cloud.google.com**
-   
-2. Ye screen dikhega (agar login nahi ho):
+1. In your browser, go to: **https://console.cloud.google.com**
+
+2. If you are not logged in, you will see a sign-in screen:
    ```
    ┌─────────────────────────────────┐
    │  "Sign in with Google"          │
-   │  [Gmail ID likho]               │
-   │  [Password likho]               │
+   │  [Enter Gmail ID]               │
+   │  [Enter Password]               │
    └─────────────────────────────────┘
    ```
-   
-   - Apna Gmail ID likho (jo Inbox Sentinel se use karega)
-   - Password likho
-   - Kisi bhi 2FA (Two-factor authentication) prompt ko complete karo
 
-3. Login ho gaye to ye screen dikhega:
+   - Enter the Gmail ID that Inbox Sentinel will use
+   - Enter your password
+   - Complete any 2FA (two-factor authentication) prompt
+
+3. Once logged in, you will see the dashboard:
    ```
    ┌──────────────────────────────────────┐
    │ Google Cloud Console Dashboard       │
    │                                      │
-   │ Upar left corner mein "Select a...   │
-   │ project" likha hoga                  │
+   │ In the top-left corner you will see  │
+   │ "Select a project"                   │
    └──────────────────────────────────────┘
    ```
 
 ---
 
-### **STEP 2: Naya Project Banao**
+### **STEP 2: Create a new project**
 
-1. Top left mein click karo **"Select a Project"** button (dropdown)
-   
-   Ye screen khulega:
+1. In the top left, click the **"Select a Project"** button (dropdown).
+
+   This screen opens:
    ```
    ┌──────────────────────────────────┐
    │ Projects                          │
    │                                   │
-   │ ☐ My First Project (agar pehle   │
-   │                     se hai)        │
+   │ ☐ My First Project (if you       │
+   │                     already have)  │
    │                                   │
    │ [+ NEW PROJECT]                  │
    └──────────────────────────────────┘
    ```
 
-2. **"NEW PROJECT"** button par click karo (neeche daya side par)
+2. Click the **"NEW PROJECT"** button (bottom right).
 
-3. Ye dialog khulega:
+3. This dialog opens:
    ```
    ┌──────────────────────────────────┐
    │ Create a new project              │
@@ -76,11 +76,11 @@ Gmail API ko use karte ho emails read karne ke liye, lekin pehle Google Cloud Co
    └──────────────────────────────────┘
    ```
 
-4. Project name likho: **`Inbox Sentinel`** (ya jo chahte ho)
+4. Enter the project name: **`Inbox Sentinel`** (or whatever you prefer).
 
-5. **[CREATE]** button par click karo
+5. Click the **[CREATE]** button.
 
-6. 30 seconds wait karo (project create ho jaata hai)
+6. Wait about 30 seconds for the project to be created.
 
    ```
    ⏳ "Creating project Inbox Sentinel..."
@@ -88,39 +88,39 @@ Gmail API ko use karte ho emails read karne ke liye, lekin pehle Google Cloud Co
 
 ---
 
-### **STEP 3: Gmail API ko Enable Karo**
+### **STEP 3: Enable the Gmail API**
 
-1. Project create hone ke baad, left sidebar mein jaao:
+1. After the project is created, open the left sidebar:
    ```
    ☰ (hamburger menu - top left)
    ```
 
-2. Click karo to ye menu khul jaata hai:
+2. Clicking it opens this menu:
    ```
    ┌──────────────────┐
-   │ APIs & Services  │  ← Click karo
+   │ APIs & Services  │  ← Click this
    │ Credentials      │
    │ OAuth consent    │
    │ ...              │
    └──────────────────┘
    ```
 
-3. **"APIs & Services"** par click karo
+3. Click **"APIs & Services"**.
 
-4. Ye page khulega:
+4. This page opens:
    ```
    ┌─────────────────────────────────┐
    │ APIs & Services                  │
    │                                   │
    │ [+ ENABLE APIS AND SERVICES]    │
    │                                   │
-   │ (empty area jahan APIs dekhenge) │
+   │ (empty area where APIs appear)   │
    └─────────────────────────────────┘
    ```
 
-5. **"ENABLE APIS AND SERVICES"** button par click karo (blue button, top center)
+5. Click the **"ENABLE APIS AND SERVICES"** button (blue, top center).
 
-6. Search bar mein likho: **`Gmail`**
+6. In the search bar, type: **`Gmail`**
    ```
    ┌──────────────────┐
    │ Search:          │
@@ -128,9 +128,9 @@ Gmail API ko use karte ho emails read karne ke liye, lekin pehle Google Cloud Co
    └──────────────────┘
    ```
 
-7. Results mein **"Gmail API"** (pehla result) par click karo
+7. In the results, click **"Gmail API"** (the first result).
 
-8. Ye page khulega:
+8. This page opens:
    ```
    ┌──────────────────────────────────┐
    │ Gmail API                         │
@@ -142,36 +142,36 @@ Gmail API ko use karte ho emails read karne ke liye, lekin pehle Google Cloud Co
    └──────────────────────────────────┘
    ```
 
-9. **[ENABLE]** button par click karo (blue button)
+9. Click the **[ENABLE]** button (blue).
 
-10. 10 seconds wait karo, API enable ho jaata hai!
+10. Wait about 10 seconds and the API is enabled.
 
 ---
 
-### **STEP 4: OAuth Consent Screen Setup Karo**
+### **STEP 4: Set up the OAuth consent screen**
 
-1. Left sidebar mein "APIs & Services" ke under se:
+1. In the left sidebar, under "APIs & Services":
    ```
-   OAuth consent screen  ← Click karo
+   OAuth consent screen  ← Click this
    ```
 
-2. Ye screen khulega:
+2. This screen opens:
    ```
    ┌──────────────────────────────────┐
    │ OAuth consent screen             │
    │                                   │
    │ User Type:                        │
    │ ○ External                        │
-   │ ○ Internal (agar aapka Google    │
-   │         Workspace account hai)   │
+   │ ○ Internal (if you have a Google │
+   │         Workspace account)       │
    └──────────────────────────────────┘
    ```
 
-3. **"External"** select karo (zyada tar log ke liye ye hai)
+3. Select **"External"** (this is the option for most people).
 
-4. **[CREATE]** button par click karo (agar dikhta hai)
+4. Click the **[CREATE]** button (if it appears).
 
-5. Ye form khulega:
+5. This form opens:
    ```
    ┌──────────────────────────────────┐
    │ App name:       [Inbox Sentinel] │
@@ -186,28 +186,28 @@ Gmail API ko use karte ho emails read karne ke liye, lekin pehle Google Cloud Co
    └──────────────────────────────────┘
    ```
 
-   - **App name:** `Inbox Sentinel` likho
-   - **User support email:** Apna Gmail likho
-   - **Developer contact:** Apna Gmail likho
+   - **App name:** enter `Inbox Sentinel`
+   - **User support email:** enter your Gmail
+   - **Developer contact:** enter your Gmail
 
-6. **[SAVE AND CONTINUE]** par click karo
+6. Click **[SAVE AND CONTINUE]**.
 
-7. Next page mein **"Scopes"** dikhega - ab **[SAVE AND CONTINUE]** karo (default fine hai)
+7. The next page shows **"Scopes"** - just click **[SAVE AND CONTINUE]** (the default is fine).
 
-8. Next page: **[SAVE AND CONTINUE]** karo
+8. On the next page, click **[SAVE AND CONTINUE]**.
 
-9. Summary page khulega, usse **[BACK TO DASHBOARD]** karo
+9. A summary page opens; click **[BACK TO DASHBOARD]**.
 
 ---
 
-### **STEP 5: OAuth 2.0 Credentials Banao**
+### **STEP 5: Create OAuth 2.0 credentials**
 
-1. Left sidebar mein "Credentials" par click karo:
+1. In the left sidebar, click **"Credentials"**:
    ```
-   Credentials  ← Click karo
+   Credentials  ← Click this
    ```
 
-2. Ye page khulega:
+2. This page opens:
    ```
    ┌──────────────────────────────────┐
    │ Credentials                       │
@@ -217,20 +217,20 @@ Gmail API ko use karte ho emails read karne ke liye, lekin pehle Google Cloud Co
    └──────────────────────────────────┘
    ```
 
-3. **"CREATE CREDENTIALS"** button par click karo
+3. Click the **"CREATE CREDENTIALS"** button.
 
-   Dropdown menu khul jaata hai:
+   A dropdown menu opens:
    ```
    ┌──────────────────────────────────┐
-   │ OAuth client ID                  │  ← Click karo
+   │ OAuth client ID                  │  ← Click this
    │ API key                          │
    │ Service account                  │
    └──────────────────────────────────┘
    ```
 
-4. **"OAuth client ID"** par click karo
+4. Click **"OAuth client ID"**.
 
-5. Ye dialog aayega:
+5. This dialog appears:
    ```
    ┌──────────────────────────────────┐
    │ Create OAuth 2.0 client ID       │
@@ -242,17 +242,17 @@ Gmail API ko use karte ho emails read karne ke liye, lekin pehle Google Cloud Co
    └──────────────────────────────────┘
    ```
 
-   - **[CONFIGURE CONSENT SCREEN]** par click karo
-   - Jo screen khule, usme **[SAVE AND CONTINUE]** 3-4 baar karo
-   - Phir back aao
+   - Click **[CONFIGURE CONSENT SCREEN]**
+   - On the screen that opens, click **[SAVE AND CONTINUE]** 3-4 times
+   - Then go back
 
-6. Ab phir se **"Create Credentials"** → **"OAuth client ID"** karo
+6. Now again do **"Create Credentials"** → **"OAuth client ID"**.
 
-7. Ab ye form khulega:
+7. This form opens:
    ```
    ┌──────────────────────────────────┐
    │ Application type:                 │
-   │ ○ Desktop app      ← SELECT KARO  │
+   │ ○ Desktop app      ← SELECT THIS  │
    │ ○ Web application                 │
    │ ○ Android                         │
    │                                   │
@@ -262,11 +262,11 @@ Gmail API ko use karte ho emails read karne ke liye, lekin pehle Google Cloud Co
    └──────────────────────────────────┘
    ```
 
-   - **"Desktop app"** select karo
-   - **Name:** `Inbox Sentinel` likho
-   - **[CREATE]** click karo
+   - Select **"Desktop app"**
+   - **Name:** enter `Inbox Sentinel`
+   - Click **[CREATE]**
 
-8. Ye popup aayega:
+8. This popup appears:
    ```
    ┌──────────────────────────────────┐
    │ OAuth 2.0 client created!        │
@@ -278,48 +278,48 @@ Gmail API ko use karte ho emails read karne ke liye, lekin pehle Google Cloud Co
    └──────────────────────────────────┘
    ```
 
-   - **[DOWNLOAD JSON]** button par click karo!
-   - Chrome ke downloads folder mein JSON file save ho jaata hai
+   - Click the **[DOWNLOAD JSON]** button.
+   - The JSON file is saved to your browser's downloads folder.
 
 ---
 
-### **STEP 6: Credentials.json File Ko Sahi Jagah Rakho**
+### **STEP 6: Put credentials.json in the right place**
 
-1. Downloaded file ka naam ye hoga:
+1. The downloaded file will be named something like:
    ```
    client_secret_123456789.apps.googleusercontent.com.json
    ```
 
-2. Is file ko rename karo: **`credentials.json`**
+2. Rename this file to: **`credentials.json`**
 
-3. Is file ko move karo:
+3. Move this file to:
    ```
    inbox_sentinel/
    └── credentials/
-       └── credentials.json  ← Yahan rakho
+       └── credentials.json  ← Put it here
    ```
 
-   (Windows Explorer/Finder se drag-drop karo)
+   (Drag and drop it using Windows Explorer / Finder.)
 
-4. Confirm: `c:\email_system\inbox_sentinel\credentials\credentials.json` mein file hona chahiye
+4. Confirm that the file exists at: `c:\email_system\inbox_sentinel\credentials\credentials.json`
 
 ---
 
 ### **STEP 7: Ready!**
 
-Ab credentials download ho gaya! 🎉
+The credentials are now downloaded. 🎉
 
-Jab aap pehli baar Inbox Sentinel run karega, ye hoga:
+The first time you run Inbox Sentinel, this happens:
 
 ```
-Browser mein Google login screen aayega:
+A Google login screen opens in the browser:
 "Inbox Sentinel wants to access your Gmail"
 
 [Allow]  [Deny]
 
-Select [Allow] - to gmail_client.py ko token generate hota hai
-Token save ho jaata hai: credentials/token.pickle
-Next time automatic login ho jaata hai!
+Click [Allow] - then gmail_client.py generates a token
+The token is saved to: credentials/token.pickle
+Next time, login happens automatically!
 ```
 
 ---
@@ -327,28 +327,28 @@ Next time automatic login ho jaata hai!
 ## 🔐 Security Notes (Important!)
 
 ```
-credentials.json      ← SECRET! GitHub par upload mat karo!
-credentials/          ← .gitignore mein already hain
+credentials.json      ← SECRET! Do not upload to GitHub!
+credentials/          ← already in .gitignore
 token.pickle          ← SECRET! Saved locally
 
-.gitignore file mein ye already likha hai:
+The .gitignore file already contains:
 credentials/
 *.json
 token.pickle
 
-Isse GitHub ko signal jaata hai: "Ye files mat upload karna!"
+This tells GitHub: "Do not upload these files!"
 ```
 
 ---
 
 ## ✅ Checklist (Final Verification)
 
-- ✅ Google Cloud Console mein "Inbox Sentinel" project banai?
-- ✅ Gmail API enabled?
-- ✅ OAuth consent screen setup?
-- ✅ OAuth 2.0 Desktop App credentials banai?
-- ✅ credentials.json download aur `credentials/` folder mein rakha?
-- ✅ `.gitignore` mein credentials folder already likha hai?
+- ✅ Created the "Inbox Sentinel" project in Google Cloud Console?
+- ✅ Enabled the Gmail API?
+- ✅ Set up the OAuth consent screen?
+- ✅ Created OAuth 2.0 Desktop App credentials?
+- ✅ Downloaded credentials.json and placed it in the `credentials/` folder?
+- ✅ Confirmed `.gitignore` already excludes the credentials folder?
 
 ---
 
@@ -360,7 +360,7 @@ Isse GitHub ko signal jaata hai: "Ye files mat upload karna!"
 Error: FileNotFoundError: credentials.json not found
 ```
 
-**Fix:** File ko `inbox_sentinel/credentials/` folder mein rakho aur filename exactly `credentials.json` ho
+**Fix:** Put the file in the `inbox_sentinel/credentials/` folder and make sure the filename is exactly `credentials.json`.
 
 ### Issue 2: "Invalid client"
 
@@ -368,8 +368,8 @@ Error: FileNotFoundError: credentials.json not found
 Error: oauth2_error
 ```
 
-**Fix:** Google Cloud Console mein OAuth consent screen setup properly nahi hua
-→ Phir se STEP 4 follow karo
+**Fix:** The OAuth consent screen was not set up correctly in Google Cloud Console.
+→ Follow STEP 4 again.
 
 ### Issue 3: "Access denied"
 
@@ -377,17 +377,16 @@ Error: oauth2_error
 Error: Access Denied
 ```
 
-**Fix:** Google login screen mein [Allow] button par click karo
+**Fix:** Click the [Allow] button on the Google login screen.
 
 ---
 
-## 📝 Next Step (Step 4)
+## 📝 What's next
 
-Ab credentials tayyar hain! 
+Your credentials are ready. The rest of the system handles:
 
-Next, humm banayenge:
-- **Embeddings** (sentence-transformers)
+- **Embeddings** (OpenAI `text-embedding-3-small`)
 - **Qdrant client** (vector database)
 - **RAG functions** (retrieve old emails by company)
 
-**Ready?** 🚀
+You're ready to run the app. 🚀

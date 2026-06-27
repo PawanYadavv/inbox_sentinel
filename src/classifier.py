@@ -111,17 +111,22 @@ class ClassifierService:
         if not text:
             return None
 
+        # Require real month names so that arbitrary "<word> <number>" text
+        # (e.g. "role 12") cannot be misread as a date.
+        MONTH = (
+            r"(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|"
+            r"Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)"
+        )
         DATE_PATTERNS = [
-            r"\b(?:on\s+)?(\d{1,2}[/-]\d{1,2}[/-]\d{2,4})\b",
-            r"\b(?:on\s+)?(\d{1,2}\s+[A-Za-z]{3,9}\s+\d{4})\b",
-            r"\b(?:on\s+)?([A-Za-z]{3,9}\s+\d{1,2}(?:st|nd|rd|th)?(?:,?\s+\d{4})?)\b",
-            r"\b(?:by|before|due)\s+([A-Za-z]{3,9}\s+\d{1,2}(?:st|nd|rd|th)?(?:,?\s+\d{4})?)\b",
+            r"\b(\d{1,2}[/-]\d{1,2}[/-]\d{2,4})\b",
+            rf"\b(\d{{1,2}}\s+{MONTH}\s+\d{{4}})\b",
+            rf"\b({MONTH}\s+\d{{1,2}}(?:st|nd|rd|th)?(?:,?\s+\d{{4}})?)\b",
             r"\b(\d{1,2}:\d{2}\s?(?:AM|PM|am|pm))\b",
         ]
 
         candidates = []
         for pattern in DATE_PATTERNS:
-            for match in re.findall(pattern, text):
+            for match in re.findall(pattern, text, flags=re.IGNORECASE):
                 candidates.append(match)
 
         for candidate in candidates:
@@ -132,12 +137,10 @@ class ClassifierService:
             except (ValueError, OverflowError):
                 continue
 
-        # Fallback: use whole body if AI returned no explicit date
-        try:
-            parsed = date_parser.parse(text, fuzzy=True, default=datetime.utcnow())
-            return parsed
-        except (ValueError, OverflowError):
-            return None
+        # No explicit date pattern matched. We deliberately do NOT fuzzy-parse the
+        # whole text here, because that fabricates deadlines from any stray number
+        # and triggers false notifications. Return None instead.
+        return None
 
     def _adjust_for_recall(self, category: str, text: str, confidence_score: float) -> (str, float):
         """If the AI is unsure, prefer actionable classification for safety."""
